@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+/*
+  Starlight design tokens — a warm "sunrise" palette.
+  Light yellow background, with red/orange accents and a signature
+  golden-yellow used for the STAR-L ticks.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8ec; /* warm cream */
+  --foreground: #3a2415; /* deep warm brown for text */
+  --muted: #8a6f57; /* muted warm brown */
+
+  --sun-yellow: #ffd24a; /* the tick / highlight yellow */
+  --sun-amber: #ff9e3d; /* orange */
+  --sun-coral: #ff6b4a; /* red-orange */
+  --sun-red: #e8413a; /* red */
+
+  --surface: #fffdf7; /* card surface, slightly lighter than bg */
+  --border: #f0dcc0; /* warm hairline */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-sun-yellow: var(--sun-yellow);
+  --color-sun-amber: var(--sun-amber);
+  --color-sun-coral: var(--sun-coral);
+  --color-sun-red: var(--sun-red);
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Reusable sunrise gradient text used for the wordmark */
+.text-sunrise {
+  background: linear-gradient(
+    100deg,
+    var(--sun-yellow) 0%,
+    var(--sun-amber) 38%,
+    var(--sun-coral) 70%,
+    var(--sun-red) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
